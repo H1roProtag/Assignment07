@@ -14,9 +14,10 @@ if (localStorage.getItem('employees')) {
 }
 
 // GET DOM ELEMENTS
-const form = document.getElementById('addForm');
-const empTable = document.getElementById('empTable');
-const empCount = document.getElementById('empCount');
+const form = document.querySelector('#addForm');
+const empTable = document.querySelector('#empTable');
+const empBody = document.querySelector('#empTable tbody');
+const empCount = document.querySelector('#empCount');
 
 // BUILD THE EMPLOYEES TABLE WHEN THE PAGE LOADS
 buildGrid();
@@ -27,11 +28,11 @@ form.addEventListener('submit', (e) => {
     e.preventDefault();
 
     // GET THE VALUES FROM THE TEXT BOXES
-    let id = document.getElementById('id').value;
-    let name = document.getElementById('name').value;
-    let extension = document.getElementById('extension').value;
-    let email = document.getElementById('email').value;
-    let department = document.getElementById('department').value;
+    let id = document.querySelector('#id').value;
+    let name = document.querySelector('#name').value;
+    let ext = document.querySelector('#extension').value;
+    let email = document.querySelector('#email').value;
+    let dept = document.querySelector('#department').value; 
 
     // ADD THE NEW EMPLOYEE TO A NEW ARRAY OBJECT
     let newEmployee = [id, name, extension, email, department];
@@ -46,7 +47,7 @@ form.addEventListener('submit', (e) => {
     form.reset();
 
     // SET FOCUS BACK TO THE ID TEXT BOX
-    document.getElementById('id').focus();
+    document.getElementById('#id').focus();
 });
 
 // DELETE EMPLOYEE
@@ -55,11 +56,10 @@ empTable.addEventListener('click', (e) => {
     if (e.target.classList.contains('delete')) {
         if (confirm('Are you sure you want to delete this employee?')) {
             // GET THE SELECTED ROWINDEX FOR THE TR (PARENTNODE.PARENTNODE)
-            let rowIndex = e.target.parentNode.parentNode.rowIndex;
+            let rowIndex = e.target.parentNode.parentNode.rowIndex -1;
 
             // REMOVE EMPLOYEE FROM ARRAY
-            // Note: rowIndex includes the header row (index 0), so we subtract 1
-            employees.splice(rowIndex - 1, 1);
+            employees.splice(rowIndex, 1);
 
             // BUILD THE GRID
             buildGrid();
@@ -87,7 +87,7 @@ function buildGrid() {
             <td><button class="btn btn-sm btn-danger delete">X</button></td>
         `;
         // BIND THE TBODY TO THE EMPLOYEE TABLE
-        tbody.appendChild(row);
+        empBody.appendChild(row);
     }
 
     // UPDATE EMPLOYEE COUNT
